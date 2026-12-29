@@ -23,13 +23,24 @@ document.addEventListener("DOMContentLoaded", () => {
         const participantItems = details.participants.length
           ? details.participants
               .map(
-                (participant) =>
-                  `<li>
-                    <span>${participant}</span>
-                    <button type="button" class="delete-participant" data-activity="${name}" data-email="${participant}" title="Unregister ${participant}" aria-label="Unregister ${participant}">
+                (participant) => {
+                  const escapedParticipant = participant.replace(
+                    /[&<>"']/g,
+                    (character) => ({
+                      "&": "&amp;",
+                      "<": "&lt;",
+                      ">": "&gt;",
+                      '"': "&quot;",
+                      "'": "&#39;",
+                    })[character]
+                  );
+                  return `<li>
+                    <span>${escapedParticipant}</span>
+                    <button type="button" class="delete-participant" data-activity="${name}" data-email="${escapedParticipant}" title="Unregister ${escapedParticipant}" aria-label="Unregister ${escapedParticipant}">
                       &#128465;
                     </button>
-                  </li>`
+                  </li>`;
+                }
               )
               .join("")
           : "<li class=\"empty-participants\">No participants yet</li>";
